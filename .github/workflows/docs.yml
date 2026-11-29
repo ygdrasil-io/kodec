@@ -2,7 +2,7 @@ name: Deploy docs (Dokka MkDocs → MkDocs Material → Pages)
 
 on:
   push:
-    branches: [master, init] # Trigger on master or init for testing
+    branches: [master]
     paths:
       - 'kodec/src/commonMain/**'
       - 'docs/**'

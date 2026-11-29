@@ -10,6 +10,9 @@ kotlinx-io = "0.9.3"
 # API validation
 binary-compatibility-validator = "0.18.2"
 
+# Docs rendering
+dokka-mkdocs = "0.6.3"
+
 [libraries]
 kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
 

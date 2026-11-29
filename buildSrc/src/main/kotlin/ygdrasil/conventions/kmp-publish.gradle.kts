@@ -40,7 +40,7 @@ mavenPublishing {
         }
 
         scm {
-            connection.set("scm:git:git://github.com/ygdrasil-io/kodec.git")
+            connection.set("scm:git:https://github.com/ygdrasil-io/kodec.git")
             developerConnection.set("scm:git:ssh://github.com/ygdrasil-io/kodec.git")
             url.set("https://github.com/ygdrasil-io/kodec")
         }

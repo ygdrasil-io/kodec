@@ -10,7 +10,7 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: macos-26 # certified native platform for the kodec native targets (tasks 4-6)
+    runs-on: macos-26 # cible native certifiée sur ce runner
 
     steps:
       - name: Checkout Code
@@ -33,7 +33,7 @@ jobs:
         run: |
           if [[ "${{ github.base_ref }}" == "master" || "${{ github.ref }}" == "refs/heads/master" ]]; then
             echo "strategy=deep" >> $GITHUB_OUTPUT
-            echo "Running deep tests (All Targets) for master branch / merge request."
+            echo "Running deep tests (kodec check) for master branch / merge request."
           else
             echo "strategy=fast-track" >> $GITHUB_OUTPUT
             echo "Running JVM Fast-Track tests only."
