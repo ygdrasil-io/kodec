@@ -220,3 +220,55 @@ above:
   animation — the spec's second layout — whose sole frame is an fdAT
   frame), and `png.anim.hugeframes.png` (num_frames above the spec's
   unsigned-int range, refused as malformed).
+
+## Sampled-decode arbitration round (2026-12-12)
+
+Generated for the sampled-decode round, as the covered states of the
+predecessor arbitration, frozen kodec-side — `sampled-decode/` is not part
+of the as-is import above (see `sampled-decode/README.md`, the round's
+conventions and divergence classes):
+
+- Five stills imported as complete copies of the predecessor harness's image
+  resources (byte-identical at the copy, SHA-256 verified; the Skia resource
+  licences above cover them): `sampled-decode/inputs/mandrill_512.png`,
+  `sampled-decode/inputs/baby_tux.png`, `sampled-decode/inputs/yellow_rose.png`,
+  `sampled-decode/inputs/mandrill.wbmp`, `sampled-decode/inputs/mandrill_512_q075.jpg`
+  — the round's own inputs directory, like the capture's
+  (`capture-2026-11/inputs/`): the `images/` pool stays the small synthesized
+  fixtures the native malformed-input truncation sweep is sized for. The
+  remaining fixtures of the round are the capture's own inputs
+  (`capture-2026-11/inputs/`, referenced in place, no duplicated bytes) and
+  the corpus's own engine fixtures.
+- `sampled-decode/states.tsv` freezes 2 780 covered states (the fixture,
+  the request target, the frame, the decoded size, the delivery, the parity
+  class, the content-independent divergence measurement), and
+  `sampled-decode/pixels/` freezes the expected sampled bytes of every state
+  whose output fits 64 KiB (2 612 files); the larger states carry the
+  SHA-256 of the same bytes in the table. The expected bytes are the
+  predecessor's measured recipe applied to the full-frame references: the
+  capture's own oracles where one exists (every capture-referenced frame
+  re-verified against kodec's full decode — 114 rows, 112 byte-exact and 2
+  named kodec-delta), or kodec's full decode for the fixtures without a
+  frozen oracle.
+- Two fixtures carry a named kodec-delta reference
+  (`32bpp-topdown-320x240.bmp`, `color_wheel.ico`): their capture rows froze
+  the predecessor codec/'s 32-bpp alpha+mask behavior — the binding parity
+  suite's named tolerance buckets ("the BMP-32bpp file", "the 32bpp icons")
+  — and kodec's full decode deliberately differs from those bytes (kodec's
+  alpha handling is the corrected truth); the suite asserts the delta exists
+  and the recipe applies to kodec's decode.
+- The arbitration test (`SampledDecodeArbitrationTest`) replays every state
+  through the public API against the recipe: byte-pour-bit on the 2 341
+  `byte` states (where the conventions agree, including every named pin of
+  the predecessor arbitration); the measured convention splits documented
+  and pinned per state, never hidden — the 404 `integer-pick` states (the
+  predecessor's float32 nearest pick jumps one texel right/down at 1–4
+  indices on an exact-integer quotient; kodec serves the exact rational) and
+  the 22 `rounded-tail` states (kodec's rounded-size canvas vs the
+  predecessor's truncated grid: the shared extent byte-identical, the
+  divergence exactly the tail row/column). The 13 JPEG states pin the native
+  DCT-scaled route against kodec's own exact-target route (the predecessor's
+  mechanism is libjpeg's fraction scaling — the same mechanism; the binding
+  measured its linear substitute diverging and kodec follows the true
+  mechanism). 46 representative rows join the corpus replay
+  (`CorpusPublicTest.theSampledCasesJoinTheCorpus`).

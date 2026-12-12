@@ -25,9 +25,13 @@ import org.graphiks.kodec.ImageSize
  * can index one past the source (479 gathered at n = 2 produces 240 columns
  * whose last lands on 479 of a 479-wide image), and the clamp keeps the full
  * field of view at the contract size. The predecessor's truncated decode grid
- * (`dim/n`) never faces the clamp; the rounded-size convention is kodec's,
- * and the divergence is arbitrated against the predecessor captures
- * separately (the sampled-decode plan, the arbitration task).
+ * (`dim/n`) never faces the clamp; the rounded-size convention is kodec's.
+ * The byte-level arbitration against the predecessor captures settled it
+ * (`test-data/sampled-decode/`): on extents where rounded and truncated
+ * coincide the states arbitrate byte-pour-bit; on the measured `rounded-tail`
+ * states the shared extent is byte-identical to the predecessor's truncated
+ * gather and the divergence is exactly the tail row/column — documented and
+ * pinned per state, never hidden.
  */
 internal enum class SampledDelivery {
 
@@ -135,9 +139,15 @@ internal fun phaseCoord(index: Int, n: Int, sourceExtent: Int): Int =
  * The float32 recipe's double rounding (`1f/(dw/ow)` before the multiply)
  * crosses the ceiling on boundary cases the sweep measured (118 of 357 208
  * indices over the 1..512 domain — 0.033 %, always by one texel, always on
- * an exact-integer quotient); kodec serves the exact rational, and the
- * byte-level arbitration against the predecessor captures re-anchors any
- * pin it touches (the sampled plan's arbitration task).
+ * an exact-integer quotient); kodec serves the exact rational. The
+ * byte-level arbitration against the predecessor captures settled the split
+ * (`test-data/sampled-decode/README.md`): 2 341 of the 2 780 covered states
+ * arbitrate byte-pour-bit (the picks agree); on the 404 measured
+ * `integer-pick` states the float32 pick jumps one texel right/down at 1–4
+ * indices, pinned per state as the documented divergence class — kodec's
+ * exact rational is the served convention (the predecessor's shift is a
+ * float artifact; the no-float discipline binds production), the binding
+ * side re-anchors at its delegation (the sampled plan, Task 4).
  */
 internal fun nearestPick(index: Int, dst: Int, sourceExtent: Int): Int =
     (((2 * index + 1).toLong() * sourceExtent + 2L * dst - 1) / (2L * dst) - 1).toInt()
