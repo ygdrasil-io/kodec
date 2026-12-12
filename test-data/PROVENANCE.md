@@ -69,7 +69,7 @@ manifest itself — were verified blob-identical to
 
 ## Post-import additions
 
-Generated for the native-scale fix round (task 4, 2026-11-30), as scaled
+Generated for the native-scale fix round, as scaled
 decode oracles — not part of the as-is import above:
 
 - `images/jpeg.20x20.jpeg`: solid-colour (52,130,200) 20×20 baseline JPEG,
@@ -78,7 +78,7 @@ decode oracles — not part of the as-is import above:
 - `images/webp.20x20.webp`: the same solid colour as a lossless WebP
   (libwebp): exact colour at every scale.
 
-Generated for the owned ICC profile compiler (task K4, 2026-12-08) —
+Generated for the owned ICC profile compiler  —
 `icc-golden/` is not part of the as-is import either:
 
 - `icc-golden/{srgb,display-p3,adobe-rgb}.icc`: the minimal ICC v2 profiles
@@ -90,7 +90,7 @@ Generated for the owned ICC profile compiler (task K4, 2026-12-08) —
   their bytes, and the native littleCMS2 oracle (`icc_lcms_test`, TEST-only)
   reads them through lcms2 against independently computed primaries.
 
-Generated for the final-review fix wave (2026-12-01), as the lossless-JPEG
+Generated for the final-review fix wave, as the lossless-JPEG
 scale-refusal oracle — not part of the as-is import above:
 
 - `images/jpeg.lossless.jpeg`: the same solid colour as a 20×20 lossless
@@ -99,7 +99,7 @@ scale-refusal oracle — not part of the as-is import above:
   request (lossless JPEG has no DCT scale: KDC_UNSUPPORTED) and the exact
   identity decode.
 
-Generated for the CMYK/YCCK decode round (2026-12-08), as decode inputs and
+Generated for the CMYK/YCCK decode round, as decode inputs and
 original-oracle expectations for four-component JPEG — not part of the
 as-is import above:
 
@@ -123,7 +123,7 @@ as-is import above:
   recorded is the behaviour this round replaces; its pixel expectations
   (captured with the original import) are unchanged and now arbitrated.
 
-## PNG-payload ICO decode round (2026-12-08)
+## PNG-payload ICO decode round
 
 Generated for the PNG-typed-ICO decode round, as decode inputs and
 original-oracle expectations for ICO entries whose payload is an embedded
@@ -157,7 +157,7 @@ PNG image — not part of the as-is import above:
   original oracle 0 rows, kodec's own route 1) — both shapes are pinned by
   kodec's own truthful-verdict tests, not by oracle parity.
 
-## Animated-PNG decode round (2026-12-08)
+## Animated-PNG decode round
 
 Generated for the animated-PNG decode round, as decode inputs and kodec-pinned
 expectations for the acTL/fcTL/fdAT container — not part of the as-is import
@@ -221,7 +221,7 @@ above:
   frame), and `png.anim.hugeframes.png` (num_frames above the spec's
   unsigned-int range, refused as malformed).
 
-## Sampled-decode arbitration round (2026-12-12)
+## Sampled-decode arbitration round
 
 Generated for the sampled-decode round, as the covered states of the
 predecessor arbitration, frozen kodec-side — `sampled-decode/` is not part
